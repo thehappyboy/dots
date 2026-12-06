@@ -1,6 +1,6 @@
 -- Overrides for lazyvim.plugins.extras.lang.markdown.
--- The extra already provides conform formatters (markdown-toc / markdownlint-cli2),
--- mason tools, nvim-lint, marksman, render-markdown and its <leader>um toggle.
+-- Use Biome for formatting and markdownlint-cli2 for diagnostics.
+-- The extra also provides marksman, render-markdown and its <leader>um toggle.
 return {
   -- drop iamcco/markdown-preview.nvim in favour of mdkite
   { "iamcco/markdown-preview.nvim", enabled = false },
@@ -31,11 +31,15 @@ return {
     opts = {},
   },
 
-  -- point lint and format at the rules file in the config dir
+  -- Keep lint diagnostics on the shared rules file. Biome does not read markdownlint rules.
   {
     "mfussenegger/nvim-lint",
     optional = true,
     opts = {
+      linters_by_ft = {
+        markdown = { "markdownlint-cli2" },
+        ["markdown.mdx"] = { "markdownlint-cli2" },
+      },
       linters = {
         ["markdownlint-cli2"] = {
           prepend_args = { "--config", vim.fn.stdpath("config") .. "/markdownlint.jsonc" },
@@ -44,14 +48,14 @@ return {
     },
   },
 
+  -- Use Biome's native config resolution: project, ancestors, then the OS config home.
+  -- Prefer the project's binary; use Mason only when no local binary exists.
   {
     "stevearc/conform.nvim",
     optional = true,
     opts = {
-      formatters = {
-        ["markdownlint-cli2"] = {
-          prepend_args = { "--config", vim.fn.stdpath("config") .. "/markdownlint.jsonc" },
-        },
+      formatters_by_ft = {
+        markdown = { "biome" },
       },
     },
   },
