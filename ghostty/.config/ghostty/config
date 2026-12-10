@@ -1,8 +1,8 @@
 auto-update = check
 
 # -- 主题 --
-theme = light:Catppuccin Latte,dark:Catppuccin Mocha
-# theme = Catppuccin Mocha
+# theme = light:Catppuccin Latte,dark:Catppuccin Mocha
+theme = Catppuccin Mocha
 
 # -- 字体 --
 font-family = BerkeleyMonoNF

@@ -119,22 +119,7 @@ if status is-interactive
         peekaboo completions fish | source
     end
 
-    # OpenClaw Completion
-    if test -f "$HOME/.openclaw/completions/openclaw.fish"
-        source "$HOME/.openclaw/completions/openclaw.fish"
-    end
 end
 
 # Added by OrbStack: command-line tools and integration
-# This won't be added again if you remove it.
 source ~/.orbstack/shell/init2.fish 2>/dev/null || :
-
-# >>> magpie agy >>>
-function agy
-    if test -x '/Applications/magpie.app/Contents/MacOS/magpie'
-        '/Applications/magpie.app/Contents/MacOS/magpie' agy run $argv
-    else
-        command agy $argv
-    end
-end
-# <<< magpie agy <<<
