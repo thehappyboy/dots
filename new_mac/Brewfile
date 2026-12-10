@@ -83,15 +83,6 @@ brew "yt-dlp"
 brew "zoxide"
 # Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
 brew "oven-sh/bun/bun", trusted: true
-# Terminal interface for Antigravity agents
-cask "antigravity-cli"
-# Terminal-based AI coding assistant
-cask "claude-code"
-# OpenAI's coding agent that runs in your terminal
-cask "codex"
-cask "font-symbols-only-nerd-font"
-# Better Finder alternative
-cask "qspace-pro"
 uv "agent-reach", with: ["browser-cookie3"], source: "https://github.com/Panniantong/agent-reach/archive/main.zip"
 uv "bilibili-cli"
 uv "tavily-cli"
