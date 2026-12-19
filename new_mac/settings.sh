@@ -97,6 +97,9 @@ config_security() {
 
   # Show IP/Hostname/OS ver on login screen (click clock)
   run sudo defaults write /Library/Preferences/com.apple.loginwindow AdminHostInfo HostName
+
+  # Disable Spotlight indexing on all volumes
+  run sudo mdutil -a -i off
 }
 
 config_general_ui() {
